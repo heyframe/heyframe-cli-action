@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@v5
+
+      - name: Install HeyFrame CLI
+        uses: ./.
+
+      - name: Test binary
+        run: heyframe-cli --version
+
+      - name: Clone HeyPlatformDemoData
+        run: git clone https://github.com/heyframe/HeyPlatformDemoData.git
+
+      - name: Zip HeyPlatformDemoData
+        run: heyframe-cli extension zip HeyPlatformDemoData
+
+      - name: Validate
+        run: heyframe-cli extension validate HeyPlatformDemoData-*.zip
