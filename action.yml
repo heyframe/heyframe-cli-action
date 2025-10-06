@@ -1,13 +1,12 @@
-name: 'Shopware CLI Action'
-description: 'GitHub Action for Shopware CLI, a command line tool helper for Shopware'
-author: 'shopware AG'
+name: 'HeyFrame CLI Action'
+description: 'GitHub Action for HeyFrame CLI, a command line tool helper for HeyFrame'
 branding:
   color: 'green'
   icon: 'package'
 
 inputs:
   version:
-    description: 'Shopware CLI version'
+    description: 'HeyFrame CLI version'
     default: 'latest'
     required: false
   token:
